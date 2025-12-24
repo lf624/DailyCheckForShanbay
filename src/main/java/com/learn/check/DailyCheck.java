@@ -1,25 +1,17 @@
 package com.learn.check;
 
 import com.alibaba.fastjson2.JSONObject;
+import com.learn.check.utils.GetCookie;
 import com.learn.check.utils.HttpClientUtil;
 import com.learn.check.utils.NotifyUtil;
 
-import java.io.IOException;
-import java.util.HashMap;
 import java.util.Map;
-import java.util.Properties;
 
 public class DailyCheck {
     public static final String CHECKIN = "https://apiv3.shanbay.com/uc/checkin";
 
-    public static String checkStatus() throws IOException {
-        // 在resources文件夹下新建cookie.properties文件，将浏览器登录后的cookie复制到文件中
-        Properties properties = new Properties();
-        properties.load(ClassLoader.getSystemResourceAsStream("cookie.properties"));
-        Map<String, String> cookie = new HashMap<>();
-        properties.forEach((key, value) -> {
-            cookie.put((String) key, (String) value);
-        });
+    public static String checkStatus() throws Exception {
+        Map<String, String> cookie = GetCookie.fromJarPath("cookie.txt");
         String json = HttpClientUtil.doGet(CHECKIN, cookie);
         JSONObject jsonObject = JSONObject.parseObject(json);
         String date = jsonObject.getString("date");
